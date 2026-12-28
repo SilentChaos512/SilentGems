@@ -3,6 +3,15 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.4-5.4.0] - Unreleased
+- Ported to NeoForge 26.4, Silent Lib 14.0+, and Silent Gear 4.5+
+### Changed
+- Gem bricks, tiles, small bricks, and polished, smooth, and chiseled gem stone now need a pickaxe to drop, like vanilla bricks [#600]
+### Fixed
+- All veins of an ore in a chunk generating in the same spot. Veins are now spread out, which makes most ores more common in newly generated chunks [#599]
+- Pickaxes not mining gem tiles, small bricks, polished, smooth, and chiseled gem stone, and teleporters any faster [#600]
+- Teleporter anchors never dropping when mined
+
 ## [26.3-5.3.0] - 2026-11-23
 - Ported to NeoForge 26.3, Silent Lib 13.0+, and Silent Gear 4.4+
 

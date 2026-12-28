@@ -2,7 +2,7 @@ package net.silentchaos512.gems.data;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlotGroup;
@@ -26,8 +26,8 @@ import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 
 public class GemsTraitsProvider extends TraitsProviderBase {
-    public GemsTraitsProvider(CompletableFuture<HolderLookup.Provider> lookupProvider, DataGenerator generator) {
-        super(lookupProvider, generator, SilentGems.MOD_ID);
+    public GemsTraitsProvider(CompletableFuture<HolderLookup.Provider> lookupProvider, PackOutput output) {
+        super(lookupProvider, output, SilentGems.MOD_ID);
     }
 
     @Override

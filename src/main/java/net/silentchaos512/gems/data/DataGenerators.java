@@ -31,25 +31,19 @@ public final class DataGenerators {
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        var generator = event.getGenerator();
-        var packOutput = generator.getPackOutput();
-        // Tags and other data providers use the world registries, like vanilla
-        var lookupProvider = event.getWorldLookupProvider();
-
-        GemsBlockTagsProvider blockTags = new GemsBlockTagsProvider(packOutput, lookupProvider);
-        generator.addProvider(true, blockTags);
-        generator.addProvider(true, new GemsItemTagsProvider(packOutput, lookupProvider));
-        generator.addProvider(true, new GemsEntityTypeTagsProvider(packOutput, lookupProvider));
-        generator.addProvider(true, new GemsDamageTypeTagsProvider(packOutput, lookupProvider));
+        event.addProvider(GemsBlockTagsProvider::new);
+        event.addProvider(GemsItemTagsProvider::new);
+        event.addProvider(GemsEntityTypeTagsProvider::new);
+        event.addProvider(GemsDamageTypeTagsProvider::new);
         // Recipes, loot tables, and worldgen are datapack registries, see gatherRegistryEntries
 
         boolean gearIsLoaded = ModList.get().isLoaded("silentgear");
         if (gearIsLoaded) {
-            generator.addProvider(true, new GemsTraitsProvider(lookupProvider, generator));
-            generator.addProvider(true, new GemsMaterialsProvider(lookupProvider, generator));
+            event.addProvider((output, registries) -> new GemsTraitsProvider(registries, output));
+            event.addProvider((output, registries) -> new GemsMaterialsProvider(registries, output));
         }
 
-        generator.addProvider(true, new LibModelProvider(packOutput, SilentGems.MOD_ID) {
+        event.addProvider(output -> new LibModelProvider(output, SilentGems.MOD_ID) {
             @Override
             protected BlockModelGenerators createBlockModelGenerators(Consumer<BlockModelDefinitionGenerator> blockStateOutput, ItemModelOutput itemModelOutput, BiConsumer<Identifier, ModelInstance> modelOutput) {
                 return new GemsBlockModelGenerator(blockStateOutput, itemModelOutput, modelOutput);

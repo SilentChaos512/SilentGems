@@ -32,7 +32,7 @@ public class GlowroseBlock extends FlowerBlock implements IGemBlock {
                 || state.is(BlockTags.BASE_STONE_NETHER)
                 || state.getBlock() == Blocks.NETHER_QUARTZ_ORE
                 || state.is(BlockTags.NYLIUM)
-                || state.is(Tags.Blocks.END_STONES);
+                || state.is(Tags.BlockItems.END_STONES.block());
     }
 
     @Override

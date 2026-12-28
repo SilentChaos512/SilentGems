@@ -49,14 +49,16 @@ public class GemsEvents {
                             )
             );
 
-            livingEntity.level().playSound(
+            SoundEvents.FROGLIGHT.stepSound().ifPresent(sound -> level.playSound(
                     null,
                     livingEntity.position().x,
                     livingEntity.position().y,
                     livingEntity.position().z,
-                    SoundEvents.FROGLIGHT_STEP,
-                    SoundSource.NEUTRAL
-            );
+                    sound,
+                    SoundSource.NEUTRAL,
+                    1f,
+                    1f
+            ));
         }
     }
 }

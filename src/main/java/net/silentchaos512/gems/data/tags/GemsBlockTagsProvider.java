@@ -8,7 +8,6 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.silentchaos512.gems.SilentGems;
 import net.silentchaos512.gems.setup.GemsBlocks;
 import net.silentchaos512.gems.setup.GemsTags;
 import net.silentchaos512.gems.setup.Gems;
@@ -17,7 +16,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class GemsBlockTagsProvider extends BlockTagsProvider {
     public GemsBlockTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, SilentGems.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
@@ -36,8 +35,8 @@ public class GemsBlockTagsProvider extends BlockTagsProvider {
             // Group tags
             tag(GemsTags.Blocks.GEM_ORES).addTag(gem.getModOresTag());
             tag(GemsTags.Blocks.GLOWROSES).addTag(gem.getGlowroseTag());
-            tag(Tags.Blocks.ORES).addTag(gem.getOreTag());
-            tag(Tags.Blocks.STORAGE_BLOCKS).add(gem.getBlock());
+            tag(Tags.BlockItems.ORES.block()).addTag(gem.getOreTag());
+            tag(Tags.BlockItems.STORAGE_BLOCKS.block()).add(gem.getBlock());
 
             tag(BlockTags.FLOWERS).addTag(gem.getGlowroseTag());
 
@@ -51,7 +50,9 @@ public class GemsBlockTagsProvider extends BlockTagsProvider {
             tag(BlockTags.MINEABLE_WITH_PICKAXE)
                     .addTag(gem.getModOresTag())
                     .add(gem.getBlock())
-                    .add(gem.getBricks());
+                    .add(gem.getBricks(), gem.getTiles(), gem.getSmallBricks())
+                    .add(gem.getPolishedStone(), gem.getSmoothStone(), gem.getChiseledStone())
+                    .add(gem.getTeleporter().get(), gem.getRedstoneTeleporter().get());
 
             // Harvest tiers
             gem.generateIncorrectForToolTag(this::tag);
@@ -59,13 +60,13 @@ public class GemsBlockTagsProvider extends BlockTagsProvider {
 
         tag(GemsTags.Blocks.ORES_CHAOS).add(GemsBlocks.CHAOS_ORE.get(), GemsBlocks.DEEPSLATE_CHAOS_ORE.get());
         tag(GemsTags.Blocks.ORES_SILVER).add(GemsBlocks.SILVER_ORE.get(), GemsBlocks.DEEPSLATE_SILVER_ORE.get());
-        tag(Tags.Blocks.ORES)
+        tag(Tags.BlockItems.ORES.block())
                 .addTag(GemsTags.Blocks.ORES_CHAOS)
                 .addTag(GemsTags.Blocks.ORES_SILVER);
 
         tag(GemsTags.Blocks.STORAGE_BLOCKS_CHAOS).add(GemsBlocks.CHAOS_ESSENCE_BLOCK.get());
         tag(GemsTags.Blocks.STORAGE_BLOCKS_SILVER).add(GemsBlocks.SILVER_BLOCK.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS)
+        tag(Tags.BlockItems.STORAGE_BLOCKS.block())
                 .add(GemsBlocks.CHAOS_ESSENCE_BLOCK.get())
                 .add(GemsBlocks.SILVER_BLOCK.get());
 
@@ -75,7 +76,8 @@ public class GemsBlockTagsProvider extends BlockTagsProvider {
                 .addTag(GemsTags.Blocks.ORES_CHAOS)
                 .addTag(GemsTags.Blocks.ORES_SILVER)
                 .add(GemsBlocks.CHAOS_ESSENCE_BLOCK.get())
-                .add(GemsBlocks.SILVER_BLOCK.get());
+                .add(GemsBlocks.SILVER_BLOCK.get())
+                .add(GemsBlocks.TELEPORTER_ANCHOR.get());
 
         tag(BlockTags.NEEDS_DIAMOND_TOOL)
                 .addTag(GemsTags.Blocks.ORES_CHAOS);

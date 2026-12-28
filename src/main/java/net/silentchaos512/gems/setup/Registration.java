@@ -1,6 +1,7 @@
 package net.silentchaos512.gems.setup;
 
 import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.bus.api.IEventBus;
@@ -55,7 +56,7 @@ public class Registration {
                 .collect(Collectors.toList());
     }
 
-    static <T> DeferredRegister<T> create(Registry<T> registry) {
+    static <T> DeferredRegister<T> create(ResourceKey<? extends Registry<T>> registry) {
         return DeferredRegister.create(registry, SilentGems.MOD_ID);
     }
 }

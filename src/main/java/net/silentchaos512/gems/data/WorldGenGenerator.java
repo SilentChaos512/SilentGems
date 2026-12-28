@@ -211,9 +211,10 @@ public final class WorldGenGenerator {
 
     public static List<PlacementModifier> placements(int minHeight, int maxHeight, int count) {
         return ImmutableList.of(
-                HeightRangePlacement.uniform(VerticalAnchor.absolute(minHeight), VerticalAnchor.absolute(maxHeight)),
-                InSquarePlacement.spread(),
+                // Count must come first, or every vein in the chunk is placed at the same position
                 CountPlacement.of(count),
+                InSquarePlacement.spread(),
+                HeightRangePlacement.uniform(VerticalAnchor.absolute(minHeight), VerticalAnchor.absolute(maxHeight)),
                 BiomeFilter.biome()
         );
     }

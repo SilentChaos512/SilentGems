@@ -13,7 +13,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.FlowerPotBlock;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -403,7 +403,7 @@ public enum Gems {
                     properties -> properties
                             .strength(3f)
                             .requiresCorrectToolForDrops()
-                            .sound(SoundType.STONE),
+                            .sound(BlockSoundSets.STONE),
                     Gems::defaultBlockItem
             );
 
@@ -412,7 +412,7 @@ public enum Gems {
                     properties -> new GemOreBlock(gem, 2, "deepslate_gem_ore", properties),
                     p -> BlockBehaviour.Properties.ofFullCopy(gem.ore.get())
                             .strength(4.5f, 3f)
-                            .sound(SoundType.DEEPSLATE),
+                            .sound(BlockSoundSets.DEEPSLATE),
                     Gems::defaultBlockItem
             );
 
@@ -421,7 +421,7 @@ public enum Gems {
                     properties -> new GemOreBlock(gem, 3, "gem_nether_ore", properties),
                     p -> BlockBehaviour.Properties.ofFullCopy(gem.ore.get())
                             .strength(4f)
-                            .sound(SoundType.NETHER_ORE),
+                            .sound(BlockSoundSets.NETHER_ORE),
                     Gems::defaultBlockItem
             );
 
@@ -438,7 +438,7 @@ public enum Gems {
                     properties -> new GemBlock(gem, "gem_block", properties),
                     properties -> properties
                             .strength(4, 30)
-                            .sound(SoundType.METAL),
+                            .sound(BlockSoundSets.METAL),
                     Gems::defaultBlockItem
             );
 
@@ -446,6 +446,7 @@ public enum Gems {
             gem.bricks = GemsBlocks.register(gem.getName() + "_bricks",
                     properties -> new GemBlock(gem, "gem_bricks", properties),
                     properties -> properties
+                            .requiresCorrectToolForDrops()
                             .strength(2f, 8f),
                     Gems::defaultBlockItem
             );
@@ -454,6 +455,7 @@ public enum Gems {
             gem.tiles = GemsBlocks.register(gem.getName() + "_tiles",
                     properties -> new GemBlock(gem, "gem_tiles", properties),
                     properties -> properties
+                            .requiresCorrectToolForDrops()
                             .strength(2f, 8f),
                     Gems::defaultBlockItem
             );
@@ -462,6 +464,7 @@ public enum Gems {
             gem.smallBricks = GemsBlocks.register(gem.getName() + "_small_bricks",
                     properties -> new GemBlock(gem, "gem_small_bricks", properties),
                     properties -> properties
+                            .requiresCorrectToolForDrops()
                             .strength(2f, 8f),
                     Gems::defaultBlockItem
             );
@@ -470,6 +473,7 @@ public enum Gems {
             gem.polishedStone = GemsBlocks.register("polished_" + gem.getName(),
                     properties -> new GemBlock(gem, "polished_gem_stone", properties),
                     properties -> properties
+                            .requiresCorrectToolForDrops()
                             .strength(2f, 8f),
                     Gems::defaultBlockItem
             );
@@ -478,6 +482,7 @@ public enum Gems {
             gem.smoothStone = GemsBlocks.register("smooth_" + gem.getName(),
                     properties -> new GemBlock(gem, "smooth_gem_stone", properties),
                     properties -> properties
+                            .requiresCorrectToolForDrops()
                             .strength(2f, 8f),
                     Gems::defaultBlockItem
             );
@@ -486,6 +491,7 @@ public enum Gems {
             gem.chiseledStone = GemsBlocks.register("chiseled_" + gem.getName(),
                     properties -> new GemBlock(gem, "chiseled_gem_stone", properties),
                     properties -> properties
+                            .requiresCorrectToolForDrops()
                             .strength(2f, 8f),
                     Gems::defaultBlockItem
             );
@@ -496,7 +502,7 @@ public enum Gems {
                     properties -> new GemGlassBlock(gem, properties),
                     properties -> properties
                             .strength(1f, 5f)
-                            .sound(SoundType.GLASS)
+                            .sound(BlockSoundSets.GLASS)
                             .noOcclusion()
                             .isValidSpawn((state, world, pos, entityType) -> false)
                             .isRedstoneConductor(isNotSolid)
@@ -518,7 +524,7 @@ public enum Gems {
             gem.glowrose = GemsBlocks.register(gem.getName() + "_glowrose",
                     properties -> new GlowroseBlock(gem, properties),
                     properties -> properties
-                            .sound(SoundType.GRASS)
+                            .sound(BlockSoundSets.GRASS)
                             .strength(0)
                             .noCollision(),
                     Gems::defaultBlockItem,
@@ -541,7 +547,7 @@ public enum Gems {
             gem.teleporter = GemsBlocks.register(gem.getName() + "_teleporter",
                     properties -> new GemTeleporterBlock(gem, properties),
                     properties -> properties
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .strength(5),
                     Gems::defaultBlockItem
             );
@@ -550,7 +556,7 @@ public enum Gems {
             gem.redstoneTeleporter = GemsBlocks.register(gem.getName() + "_redstone_teleporter",
                     properties -> new GemRedstoneTeleporterBlock(gem, properties),
                     properties -> properties
-                            .sound(SoundType.METAL)
+                            .sound(BlockSoundSets.METAL)
                             .strength(5),
                     Gems::defaultBlockItem
             );

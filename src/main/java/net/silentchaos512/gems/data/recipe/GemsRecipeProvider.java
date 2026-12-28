@@ -99,7 +99,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                     .pattern("###")
                     .pattern("#o#")
                     .pattern("###")
-                    .define('#', Tags.Items.GLASS_BLOCKS_COLORLESS)
+                    .define('#', Tags.BlockItems.GLASS_BLOCKS_COLORLESS.item())
                     .define('o', gem.getItemTag())
                     .unlockedBy("has_item", has(gem.getItemTag()))
                     .save(this.output);
@@ -128,7 +128,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                     .define('g', gem.getItemTag())
                     .define('e', Tags.Items.ENDER_PEARLS)
                     .define('i', Tags.Items.INGOTS_GOLD)
-                    .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE))
+                    .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE.get()))
                     .save(this.output);
 
             shapeless(RecipeCategory.BUILDING_BLOCKS, gem.getRedstoneTeleporter())
@@ -147,7 +147,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                 .define('i', Tags.Items.INGOTS_GOLD)
                 .define('e', Tags.Items.ENDER_PEARLS)
                 .define('g', GemsTags.Items.INGOTS_SILVER)
-                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE))
+                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE.get()))
                 .save(this.output);
 
         glowroseToDye(this.output, Gems.RUBY, dye("red"));
@@ -205,7 +205,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                 .define('/', Tags.Items.INGOTS_GOLD)
                 .define('i', Tags.Items.INGOTS_IRON)
                 .define('c', GemsItems.CHAOS_ESSENCE)
-                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE))
+                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE.get()))
                 .save(this.output);
         shaped(RecipeCategory.MISC, GemsItems.REINFORCED_SILVER_ROD, 2)
                 .pattern("/")
@@ -214,7 +214,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                 .define('/', GemsTags.Items.INGOTS_SILVER)
                 .define('i', Tags.Items.INGOTS_IRON)
                 .define('c', GemsItems.CHAOS_ESSENCE)
-                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE))
+                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE.get()))
                 .save(this.output);
     }
 
@@ -239,7 +239,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                 .pattern("#p#")
                 .pattern("/#/")
                 .define('/', Tags.Items.GEMS)
-                .define('#', Tags.Items.STORAGE_BLOCKS_IRON)
+                .define('#', Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
                 .define('p', Items.POTATO)
                 .unlockedBy("has_item", has(Items.POTATO))
                 .save(this.output);
@@ -275,7 +275,7 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                 .pattern("/")
                 .define('#', GemsItems.CHAOS_ESSENCE)
                 .define('/', GemsTags.Items.RODS_SILVER)
-                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE))
+                .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE.get()))
                 .save(this.output);
 
         shaped(RecipeCategory.MISC, GemsItems.SUMMON_KITTY)

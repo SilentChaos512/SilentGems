@@ -2,6 +2,13 @@
   "feature": "silentgems:the_nether/opal_ore",
   "placement": [
     {
+      "type": "minecraft:count",
+      "count": 0
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
       "type": "minecraft:height_range",
       "height": {
         "type": "minecraft:uniform",
@@ -12,13 +19,6 @@
           "absolute": 0
         }
       }
-    },
-    {
-      "type": "minecraft:in_square"
-    },
-    {
-      "type": "minecraft:count",
-      "count": 0
     },
     {
       "type": "minecraft:biome"

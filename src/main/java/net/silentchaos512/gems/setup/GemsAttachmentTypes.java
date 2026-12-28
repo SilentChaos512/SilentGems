@@ -9,7 +9,7 @@ import net.silentchaos512.gems.SilentGems;
 import java.util.function.Supplier;
 
 public class GemsAttachmentTypes {
-    public static final DeferredRegister<AttachmentType<?>> REGISTRAR = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, SilentGems.MOD_ID);
+    public static final DeferredRegister<AttachmentType<?>> REGISTRAR = DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, SilentGems.MOD_ID);
 
     public static final Supplier<AttachmentType<Integer>> COFFEE_TIMER = REGISTRAR.register(
             "coffee_timer",

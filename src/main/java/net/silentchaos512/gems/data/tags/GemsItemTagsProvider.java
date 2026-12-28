@@ -9,7 +9,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
-import net.silentchaos512.gems.SilentGems;
 import net.silentchaos512.gems.setup.GemsItems;
 import net.silentchaos512.gems.setup.GemsTags;
 import net.silentchaos512.gems.setup.Gems;
@@ -19,7 +18,7 @@ import java.util.concurrent.CompletableFuture;
 
 public class GemsItemTagsProvider extends LibItemTagsProvider {
     public GemsItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, SilentGems.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override
@@ -52,7 +51,7 @@ public class GemsItemTagsProvider extends LibItemTagsProvider {
         }
 
         // Gem bag and flower basket accepted items
-        tag(GemsTags.Items.FLOWER_BASKET_CAN_STORE).addTag(Tags.Items.FLOWERS);
+        tag(GemsTags.Items.FLOWER_BASKET_CAN_STORE).addTag(Tags.BlockItems.FLOWERS.item());
         tag(GemsTags.Items.GEM_BAG_CAN_STORE).addTag(Tags.Items.GEMS);
 
         tag(GemsTags.Items.INGOTS_SILVER).add(GemsItems.SILVER_INGOT.get());

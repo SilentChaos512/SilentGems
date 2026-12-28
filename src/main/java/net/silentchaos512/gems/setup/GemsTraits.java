@@ -33,7 +33,7 @@ public final class GemsTraits {
     }
 
     public static class EffectTypes {
-        public static final DeferredRegister<TraitEffectType<?>> REGISTRAR = DeferredRegister.create(SgRegistries.TRAIT_EFFECT_TYPE, SilentGems.MOD_ID);
+        public static final DeferredRegister<TraitEffectType<?>> REGISTRAR = DeferredRegister.create(SgRegistries.TRAIT_EFFECT_TYPE.key(), SilentGems.MOD_ID);
 
         public static final Supplier<TraitEffectType<CriticalStrikeTraitEffect>> CRITICAL_STRIKE = REGISTRAR.register(
                 "critical_strike",

@@ -2,7 +2,7 @@ package net.silentchaos512.gems.data;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
+import net.minecraft.data.PackOutput;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -26,8 +26,8 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 public class GemsMaterialsProvider extends MaterialsProviderBase {
-    public GemsMaterialsProvider(CompletableFuture<HolderLookup.Provider> lookupProvider, DataGenerator generator) {
-        super(lookupProvider, generator, SilentGems.MOD_ID);
+    public GemsMaterialsProvider(CompletableFuture<HolderLookup.Provider> lookupProvider, PackOutput output) {
+        super(lookupProvider, output, SilentGems.MOD_ID);
     }
 
     @Override
@@ -284,7 +284,7 @@ public class GemsMaterialsProvider extends MaterialsProviderBase {
                                 Optional.empty(),
                                 List.of(MaterialCategories.METAL),
                                 List.of(),
-                                Map.of(PartTypes.ROD.get(), Ingredient.of(GemsItems.REINFORCED_GOLD_ROD)),
+                                Map.of(PartTypes.ROD.get(), Ingredient.of(GemsItems.REINFORCED_GOLD_ROD.get())),
                                 true
                         )
                 )
@@ -297,7 +297,7 @@ public class GemsMaterialsProvider extends MaterialsProviderBase {
                                 Optional.empty(),
                                 List.of(MaterialCategories.METAL),
                                 List.of(),
-                                Map.of(PartTypes.ROD.get(), Ingredient.of(GemsItems.REINFORCED_SILVER_ROD)),
+                                Map.of(PartTypes.ROD.get(), Ingredient.of(GemsItems.REINFORCED_SILVER_ROD.get())),
                                 true
                         )
                 )

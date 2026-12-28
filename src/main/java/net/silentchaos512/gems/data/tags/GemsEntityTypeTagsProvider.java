@@ -4,14 +4,13 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.EntityTypeTagsProvider;
 import net.minecraft.world.entity.EntityTypeIds;
-import net.silentchaos512.gems.SilentGems;
 import net.silentchaos512.gems.setup.GemsTags;
 
 import java.util.concurrent.CompletableFuture;
 
 public class GemsEntityTypeTagsProvider extends EntityTypeTagsProvider {
     public GemsEntityTypeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, SilentGems.MOD_ID);
+        super(output, lookupProvider);
     }
 
     @Override

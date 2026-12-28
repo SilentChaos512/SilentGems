@@ -26,13 +26,13 @@ public abstract class GemsBlockItemTagsProvider {
             tag(gem.getGlowroseTag(), gem.getGlowroseItemTag())
                     .add(gem.getGlowrose());
 
-            tag(Tags.Blocks.ORES, Tags.Items.ORES)
+            tag(Tags.BlockItems.ORES.block(), Tags.BlockItems.ORES.item())
                     .addTag(gem.getModOresTag());
             tag(GemsTags.Blocks.GEM_ORES, GemsTags.Items.GEM_ORES)
                     .addTag(gem.getModOresTag());
-            tag(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS)
+            tag(Tags.BlockItems.STORAGE_BLOCKS.block(), Tags.BlockItems.STORAGE_BLOCKS.item())
                     .add(gem.getBlock());
-            tag(Tags.Blocks.FLOWERS_SMALL, Tags.Items.FLOWERS_SMALL)
+            tag(Tags.BlockItems.FLOWERS_SMALL.block(), Tags.BlockItems.FLOWERS_SMALL.item())
                     .addTag(gem.getGlowroseTag());
             tag(GemsTags.Blocks.GLOWROSES, GemsTags.Items.GLOWROSES)
                     .addTag(gem.getGlowroseTag());
@@ -45,7 +45,7 @@ public abstract class GemsBlockItemTagsProvider {
                 .add(GemsBlocks.SILVER_ORE.get())
                 .add(GemsBlocks.DEEPSLATE_SILVER_ORE.get());
 
-        tag(Tags.Blocks.ORES, Tags.Items.ORES)
+        tag(Tags.BlockItems.ORES.block(), Tags.BlockItems.ORES.item())
                 .addTag(GemsTags.Blocks.ORES_CHAOS)
                 .addTag(GemsTags.Blocks.ORES_SILVER);
 
@@ -54,7 +54,7 @@ public abstract class GemsBlockItemTagsProvider {
         tag(GemsTags.Blocks.STORAGE_BLOCKS_SILVER, GemsTags.Items.STORAGE_BLOCKS_SILVER)
                 .add(GemsBlocks.SILVER_BLOCK.get());
 
-        tag(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS)
+        tag(Tags.BlockItems.STORAGE_BLOCKS.block(), Tags.BlockItems.STORAGE_BLOCKS.item())
                 .add(GemsBlocks.CHAOS_ESSENCE_BLOCK.get())
                 .add(GemsBlocks.SILVER_BLOCK.get());
     }

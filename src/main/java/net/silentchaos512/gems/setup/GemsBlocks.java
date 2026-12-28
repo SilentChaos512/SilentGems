@@ -5,7 +5,7 @@ import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -43,7 +43,7 @@ public final class GemsBlocks {
             GemsBlocks::getChaosOre,
             properties -> BlockBehaviour.Properties.ofFullCopy(CHAOS_ORE.get())
                     .strength(6f, 3f)
-                    .sound(SoundType.DEEPSLATE),
+                    .sound(BlockSoundSets.DEEPSLATE),
             GemsBlocks::oreItemBlock
     );
 
@@ -59,7 +59,7 @@ public final class GemsBlocks {
             GemsBlocks::getSilverOre,
             properties -> BlockBehaviour.Properties.ofFullCopy(SILVER_ORE.get())
                     .strength(4.5f, 3f)
-                    .sound(SoundType.DEEPSLATE),
+                    .sound(BlockSoundSets.DEEPSLATE),
             GemsBlocks::oreItemBlock
     );
 
@@ -67,14 +67,14 @@ public final class GemsBlocks {
             Block::new,
             properties -> properties
                     .strength(4, 30)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
     );
 
     public static final DeferredBlock<Block> SILVER_BLOCK = register("silver_block",
             Block::new,
             properties -> properties
                     .strength(4, 30)
-                    .sound(SoundType.METAL)
+                    .sound(BlockSoundSets.METAL)
     );
 
     private GemsBlocks() {
