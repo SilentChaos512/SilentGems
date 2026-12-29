@@ -47,6 +47,7 @@ public class GemsItemTagsProvider extends LibItemTagsProvider {
             tag(Tags.Items.GEMS).add(gem.getItem());
 
             // Others
+            tag(GemsTags.Items.RETURN_HOME_CHARMS).add(gem.getReturnHomeCharm());
             tag(ItemTags.BEACON_PAYMENT_ITEMS).add(gem.getItem());
         }
 

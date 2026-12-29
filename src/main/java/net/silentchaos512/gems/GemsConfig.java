@@ -18,6 +18,9 @@ public final class GemsConfig {
         public final ModConfigSpec.IntValue glowrosePottedLight;
         public final ModConfigSpec.BooleanValue featureRabbitsProduceCoffee;
         public final ModConfigSpec.IntValue featureRabbitsCoffeeDelay;
+        public final ModConfigSpec.BooleanValue returnHomeAllowAnchors;
+        public final ModConfigSpec.BooleanValue returnHomeSameGemOnly;
+        public final ModConfigSpec.IntValue returnHomeUseTime;
 
         private Common(ModConfigSpec.Builder builder) {
             glowroseNormalLight = builder
@@ -34,6 +37,16 @@ public final class GemsConfig {
             featureRabbitsCoffeeDelay = builder
                     .comment("The time (in ticks) it takes rabbits to produce a cup of coffee")
                     .defineInRange("features.rabbitCoffeeDelay", TimeUtils.ticksFromMinutes(10), TimeUtils.ticksFromMinutes(1), TimeUtils.ticksFromHours(24));
+            returnHomeAllowAnchors = builder
+                    .comment("Allow return home charms to be bound to teleporter anchors")
+                    .define("returnHomeCharm.allowAnchors", true);
+            returnHomeSameGemOnly = builder
+                    .comment("Only allow return home charms to be bound to teleporters made with the same gem.",
+                            "Teleporter anchors have no gem, so they are not affected.")
+                    .define("returnHomeCharm.sameGemOnly", false);
+            returnHomeUseTime = builder
+                    .comment("The time (in ticks) a return home charm must be held before it can be released to teleport")
+                    .defineInRange("returnHomeCharm.useTime", 16, 1, TimeUtils.ticksFromMinutes(1));
         }
     }
 

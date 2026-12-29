@@ -10,6 +10,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.silentchaos512.gems.client.SilentGemsClient;
+import net.silentchaos512.gems.gametest.GemsGameTests;
 import net.silentchaos512.gems.setup.Registration;
 import net.silentchaos512.gems.util.TextUtil;
 import org.apache.logging.log4j.LogManager;
@@ -30,6 +31,7 @@ public class SilentGems {
 
     public SilentGems(IEventBus modEventBus, ModContainer modContainer) {
         Registration.register(modEventBus);
+        GemsGameTests.register(modEventBus);
         // COMMON was renamed to LOCAL in FML 12. Keep the old file name so existing configs are still read.
         modContainer.registerConfig(ModConfig.Type.LOCAL, GemsConfig.COMMON_SPEC, MOD_ID + "-common.toml");
 

@@ -3,6 +3,11 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.4-5.5.0] - Unreleased
+### Added
+- Return home charms (one for each gem) are back. Use one on a teleporter or teleporter anchor to bind it, then hold use until it chimes and release to return there, even from another dimension
+- Config options for return home charms: time to use, whether they work with anchors, and whether the teleporter's gem must match
+
 ## [26.4-5.4.0] - 2026-12-29
 - Ported to NeoForge 26.4, Silent Lib 14.0+, and Silent Gear 4.5+
 ### Changed

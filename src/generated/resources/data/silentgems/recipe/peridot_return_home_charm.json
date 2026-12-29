@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "silentgems:return_home_charms",
+  "key": {
+    "#": "silentgems:chaos_essence",
+    "/": "#c:nuggets/gold",
+    "g": "#c:gems/peridot",
+    "o": "#c:ender_pearls",
+    "~": "#c:strings"
+  },
+  "pattern": [
+    " ~ ",
+    "/g/",
+    "#o#"
+  ],
+  "result": {
+    "id": "silentgems:peridot_return_home_charm"
+  }
+}

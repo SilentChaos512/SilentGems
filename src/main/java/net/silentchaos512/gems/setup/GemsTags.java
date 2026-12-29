@@ -49,6 +49,7 @@ public class GemsTags {
         public static final TagKey<Item> GEM_ORES = gems("ores");
         public static final TagKey<Item> GEMS = gems("gems");
         public static final TagKey<Item> GLOWROSES = gems("glowroses");
+        public static final TagKey<Item> RETURN_HOME_CHARMS = gems("return_home_charms");
         public static final TagKey<Item> STEW_FISH = gems("stew_fish");
         public static final TagKey<Item> STEW_MEAT = gems("stew_meat");
 

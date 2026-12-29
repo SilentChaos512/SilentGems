@@ -136,6 +136,19 @@ public class GemsRecipeProvider extends LibRecipeProvider {
                     .requires(Tags.Items.DUSTS_REDSTONE)
                     .unlockedBy("has_item", has(gem.getTeleporter()))
                     .save(this.output);
+
+            shaped(RecipeCategory.TOOLS, gem.getReturnHomeCharm())
+                    .group("silentgems:return_home_charms")
+                    .pattern(" ~ ")
+                    .pattern("/g/")
+                    .pattern("#o#")
+                    .define('~', Tags.Items.STRINGS)
+                    .define('/', Tags.Items.NUGGETS_GOLD)
+                    .define('g', gem.getItemTag())
+                    .define('#', GemsItems.CHAOS_ESSENCE)
+                    .define('o', Tags.Items.ENDER_PEARLS)
+                    .unlockedBy("has_item", has(GemsItems.CHAOS_ESSENCE.get()))
+                    .save(this.output);
         }
 
         // Not a gem thing, but it is related to gem teleporters

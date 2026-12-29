@@ -1,0 +1,16 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "silentgems:item/return_home_charm",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -5842653
+      },
+      {
+        "type": "minecraft:constant",
+        "value": -1
+      }
+    ]
+  }
+}

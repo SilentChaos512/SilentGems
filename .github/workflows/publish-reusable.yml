@@ -18,9 +18,8 @@
 #
 # With game-tests on, it runs the game tests (runGameTestServer) after building and fails
 # unless the log says "All N required tests passed". It checks the log because a mod loading
-# failure can still exit 0. Silent's Gems has no game tests of its own, but Silent Gear's run
-# too, so this checks that the two mods load and work together. Nothing is uploaded unless the
-# build (and the tests, when on) pass.
+# failure can still exit 0. Silent Gear's tests run too, so this also checks that the two mods
+# load and work together. Nothing is uploaded unless the build (and the tests, when on) pass.
 #
 # Each branch's publish.yml also calls this on pushes and pull requests, with publish off,
 # as a build check.

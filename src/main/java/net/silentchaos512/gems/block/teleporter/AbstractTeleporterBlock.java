@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.silentchaos512.gems.item.ReturnHomeCharmItem;
 import net.silentchaos512.gems.item.TeleporterLinker;
 import net.silentchaos512.lib.util.DimPos;
 import net.silentchaos512.lib.util.TeleportUtils;
@@ -41,7 +42,8 @@ public abstract class AbstractTeleporterBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (playerHoldingLinker(player)) {
+        // Let the held item bind to this teleporter instead
+        if (playerHoldingLinker(player) || player.getMainHandItem().getItem() instanceof ReturnHomeCharmItem) {
             return InteractionResult.PASS;
         }
 

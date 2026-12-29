@@ -24,6 +24,7 @@ import net.silentchaos512.gems.block.teleporter.GemRedstoneTeleporterBlock;
 import net.silentchaos512.gems.block.teleporter.GemTeleporterBlock;
 import net.silentchaos512.gems.item.GemBlockItem;
 import net.silentchaos512.gems.item.GemItem;
+import net.silentchaos512.gems.item.ReturnHomeCharmItem;
 import net.silentchaos512.gems.world.OreConfigDefaults;
 import net.silentchaos512.lib.util.Color;
 
@@ -191,6 +192,7 @@ public enum Gems {
 
     // Items
     DeferredItem<GemItem> item;
+    DeferredItem<ReturnHomeCharmItem> returnHomeCharm;
 
     // Tags
     final TagKey<Block> incorrectForToolTag;
@@ -356,6 +358,10 @@ public enum Gems {
 
     public Item getItem() {
         return item.get();
+    }
+
+    public ReturnHomeCharmItem getReturnHomeCharm() {
+        return returnHomeCharm.get();
     }
 
     public TagKey<Block> getOreTag() {
@@ -567,6 +573,13 @@ public enum Gems {
             gem.item = registerItem(
                     gem.getName(),
                     properties -> new GemItem(gem, "item.silentgems.gem", properties)
+            );
+
+        for (Gems gem : values())
+            gem.returnHomeCharm = registerItem(
+                    gem.getName() + "_return_home_charm",
+                    properties -> new ReturnHomeCharmItem(gem, properties),
+                    properties -> properties.stacksTo(1)
             );
     }
 
