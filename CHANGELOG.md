@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [26.4-5.4.0] - Unreleased
+## [26.4-5.4.0] - 2026-12-29
 - Ported to NeoForge 26.4, Silent Lib 14.0+, and Silent Gear 4.5+
 ### Changed
 - Gem bricks, tiles, small bricks, and polished, smooth, and chiseled gem stone now need a pickaxe to drop, like vanilla bricks [#600]
